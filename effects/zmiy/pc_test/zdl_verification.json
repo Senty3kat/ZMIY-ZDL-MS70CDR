@@ -1,0 +1,212 @@
+{
+  "version": "0.04",
+  "fxid": 515,
+  "zdl_bytes": 22974,
+  "sha256": "07f6279accda44661e23caf1c4a0bb23c951af2144700c0ceecb4f8b69ce17db",
+  "cases": [
+    {
+      "name": "juice0",
+      "knobs": [
+        62,
+        48,
+        100,
+        15,
+        35,
+        55,
+        50,
+        50,
+        0
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=14029 avg=14061 max=30659  load avg=25.8% max=56.3% of 54422"
+    },
+    {
+      "name": "juice33",
+      "knobs": [
+        62,
+        48,
+        100,
+        15,
+        35,
+        55,
+        50,
+        50,
+        33
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=14501 avg=14533 max=31131  load avg=26.7% max=57.2% of 54422"
+    },
+    {
+      "name": "juice66",
+      "knobs": [
+        62,
+        48,
+        100,
+        15,
+        35,
+        55,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15010 avg=15042 max=31640  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "juice100",
+      "knobs": [
+        62,
+        48,
+        100,
+        15,
+        35,
+        55,
+        50,
+        50,
+        100
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=14539 avg=14571 max=31169  load avg=26.8% max=57.3% of 54422"
+    },
+    {
+      "name": "mode15",
+      "knobs": [
+        62,
+        48,
+        100,
+        15,
+        15,
+        15,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15009 avg=15041 max=31639  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "mode35",
+      "knobs": [
+        62,
+        48,
+        100,
+        35,
+        35,
+        35,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15012 avg=15044 max=31642  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "mode55",
+      "knobs": [
+        62,
+        48,
+        100,
+        55,
+        55,
+        55,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15010 avg=15042 max=31640  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "mode75",
+      "knobs": [
+        62,
+        48,
+        100,
+        75,
+        75,
+        75,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15010 avg=15042 max=31640  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "mode95",
+      "knobs": [
+        62,
+        48,
+        100,
+        95,
+        95,
+        95,
+        50,
+        50,
+        66
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15011 avg=15043 max=31641  load avg=27.6% max=58.1% of 54422"
+    },
+    {
+      "name": "mixed_limit",
+      "knobs": [
+        62,
+        48,
+        37,
+        15,
+        35,
+        55,
+        70,
+        82,
+        49.5
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=15047 avg=15079 max=31677  load avg=27.7% max=58.2% of 54422"
+    },
+    {
+      "name": "boost",
+      "knobs": [
+        62,
+        48,
+        100,
+        10,
+        10,
+        10,
+        50,
+        0,
+        100
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=14642 avg=14675 max=31436  load avg=27.0% max=57.8% of 54422"
+    },
+    {
+      "name": "dry_high",
+      "knobs": [
+        62,
+        48,
+        0,
+        15,
+        35,
+        55,
+        50,
+        50,
+        33
+      ],
+      "maximum_error": 0.0,
+      "rms_error": 0.0,
+      "timing": "blocks=512 cycles/block min=14501 avg=14533 max=31131  load avg=26.7% max=57.2% of 54422"
+    }
+  ]
+}

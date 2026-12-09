@@ -1,0 +1,72 @@
+{
+  "effect_name": "ZMIY",
+  "comment": "ZMIY: Bass Exciter -> Comp pre-gain -> LR4 crossover -> three drive shapers (1..32x gain into Soft/Hard/Poly7/Fract/Tfold) -> High Exciter -> Comp limiter -> Mix crossfade dry/wet -> Master Volume.",
+  "gid": 3,
+  "gid_comment": "0x03 = Drive: SONAME ZDL_DRV_ZMIY.out, audio func Fx_DRV_ZMIY (linker.py GID_PREFIX 0x03=DRV). Same category as stock Booster / Dist 1.",
+  "fxid": 515,
+  "fxid_comment": "0x203 (was 513). 513 flashed fine via Effect Manager but never showed up in the DialUp 4.0 effect list; the project rule 'Effect Manager does not replace an effect with the same number' gives exactly this symptom, so the number was moved (user 2026-10-29). 515 is free per FXID_AUDIT: inside 500-529 stock holds 512 (CoronaTri), 516, 518, 520, 524, 528, 530; our manifests hold 501-511 (XDuck..DuckJr); 900-957 is NAM/CabIR. See C:\\zoom\\themanro\\FXID_AUDIT.md.",
+  "fxid_version": "0.04",
+  "fxid_version_comment": "Bump on every pedal build. Exactly 4 chars (the ZDL header holds 4 bytes, Effect Manager reads it from there). History: C:\\zoom\\zdlnew\\ZMIY_versions.txt.",
+  "flags_byte": 1,
+  "dsp_cost": 45.0,
+  "dsp_cost_comment": "Conservative estimate for stereo LR4, five selectable shapers, limiter and two native Zoom Exciter adapters. Verify with c6xzdl; hardware cost may differ.",
+  "params": [
+    {
+      "name": "Freq1",
+      "max": 100,
+      "default": 62,
+      "comment": "Low/Mid crossover 20..800 Hz, exponential f = 20 * 40^(UI/100): 0 = 20 Hz, 50 = 126 Hz, 62 = 200 Hz, 100 = 800 Hz. LR4 split (two cascaded 2nd-order sections), so Low + Mid sums flat. UI = raw * 100."
+    },
+    {
+      "name": "Freq2",
+      "max": 100,
+      "default": 48,
+      "comment": "Mid/High crossover 800..8000 Hz, exponential f = 800 * 10^(UI/100): 0 = 800 Hz, 48 = 2.4 kHz, 50 = 2.53 kHz, 100 = 8 kHz. LR4 split, Mid + High sums flat."
+    },
+    {
+      "name": "Mix",
+      "max": 100,
+      "default": 100,
+      "comment": "Smooth crossfade dry <-> processed: 0 = dry only, 100 = fully processed (default). Not an additive mix: out = dry*(1-Mix) + wet*Mix."
+    },
+    {
+      "name": "DrvLow",
+      "max": 100,
+      "default": 10,
+      "comment": "Five modes: Soft 0..19, Hard 20..39, Poly7 40..59, Fract 60..79, Tfold 80..100. Gain rises 1..32x inside each segment into the selected shaper."
+    },
+    {
+      "name": "DrvMid",
+      "max": 100,
+      "default": 10,
+      "comment": "Mid band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..32x inside segment."
+    },
+    {
+      "name": "DrvHi",
+      "max": 100,
+      "default": 10,
+      "comment": "High band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..32x inside segment."
+    },
+    {
+      "name": "Volume",
+      "max": 100,
+      "default": 50,
+      "comment": "Master volume at the very end of the signal chain (after Mix): 0..2x linear, 50 = unity."
+    },
+    {
+      "name": "Comp",
+      "max": 100,
+      "default": 50,
+      "comment": "Two-way control, middle position 50 = Off (transparent). Clockwise 51..100: soft limiter on the band sum (fast ~1 ms attack, short ~40 ms release, smoothed gain, no saturation, no makeup) with the ceiling falling from 1.0 to 0.25 - deeper squash the further you turn. Counter-clockwise 0..49: common pre-gain BEFORE the crossover, 0..+12 dB (louder signal drives the band shapers harder). Screen label shows Boost / Off / Limit."
+    },
+    {
+      "name": "Juice",
+      "max": 100,
+      "default": 0,
+      "comment": "Native Zoom Exciter kernels with zero-setting coloration subtracted. Bass before pre-gain/crossover; High in wet path after Volume and before limiter/Mix. Juice 0: both neutral. 0..33: High 0->1, Bass=0. 33..66: Bass 0->1, High=1. 66..100: High 1->0, Bass=1. Default 0."
+    }
+  ],
+  "audio_func_name": "Fx_DRV_ZMIY",
+  "audio_nop": false,
+  "audio_nop_comment": "Set true for a UI-only smoke build before trusting the DSP."
+}
