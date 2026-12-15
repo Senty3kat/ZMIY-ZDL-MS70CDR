@@ -27,7 +27,7 @@ ZM_CODE_SECTION(ZMIY_AUDIO_FUNC)
 #define ZM_LOG2_PI_FS (-13.7769949f) /* log2(pi / 44100) */
 #define ZM_ATK        0.319f         /* limiter attack per sample (~1 ms) */
 #define ZM_REL        0.008f         /* limiter release per sample (~40 ms) */
-#define ZM_DRIVE_G    20.0f          /* in-segment gain 1..20x, one step per UI */
+/* Drive gain is 1..20x, derived from the rounded UI position below. */
 #define ZM_THIRD      0.33333333f
 
 typedef struct ZmSec { float s1, s2; } ZmSec;
@@ -205,19 +205,29 @@ void ZMIY_AUDIO_FUNC(unsigned int *ctx)
     }
     if (wet > 1.0f) wet = 1.0f;
     /* drive knobs: 5 segments of 20 UI, gain rises 1..20x, no skipped steps */
-    float sgLo = uLo * 0.05f, sgMd = uMd * 0.05f, sgHi = uHi * 0.05f;
-    uint32_t sLo = (uint32_t)(int32_t)sgLo;
-    uint32_t sMd = (uint32_t)(int32_t)sgMd;
-    uint32_t sHi = (uint32_t)(int32_t)sgHi;
-    if (sLo > 4u) sLo = 4u;
-    if (sMd > 4u) sMd = 4u;
-    if (sHi > 4u) sHi = 4u;
-    float gLo = 1.0f + ZM_DRIVE_G * (sgLo - (float)sLo);
-    float gMd = 1.0f + ZM_DRIVE_G * (sgMd - (float)sMd);
-    float gHi = 1.0f + ZM_DRIVE_G * (sgHi - (float)sHi);
-    if (gLo > 20.0f) gLo = 20.0f;   /* UI 100 must stay at 20x */
-    if (gMd > 20.0f) gMd = 20.0f;
-    if (gHi > 20.0f) gHi = 20.0f;
+    /* Round the knob first: raw 0.6f * 100 can land just below 60 and made
+     * the old segment/gain math switch one UI step too late. */
+    uint32_t uiLo = (uint32_t)(int32_t)(uLo + 0.5f);
+    uint32_t uiMd = (uint32_t)(int32_t)(uMd + 0.5f);
+    uint32_t uiHi = (uint32_t)(int32_t)(uHi + 0.5f);
+    if (uiLo > 100u) uiLo = 100u;
+    if (uiMd > 100u) uiMd = 100u;
+    if (uiHi > 100u) uiHi = 100u;
+    uint32_t sLo = (uiLo <= 19u) ? 0u : ((uiLo <= 39u) ? 1u :
+                   ((uiLo <= 59u) ? 2u : ((uiLo <= 79u) ? 3u : 4u)));
+    uint32_t sMd = (uiMd <= 19u) ? 0u : ((uiMd <= 39u) ? 1u :
+                   ((uiMd <= 59u) ? 2u : ((uiMd <= 79u) ? 3u : 4u)));
+    uint32_t sHi = (uiHi <= 19u) ? 0u : ((uiHi <= 39u) ? 1u :
+                   ((uiHi <= 59u) ? 2u : ((uiHi <= 79u) ? 3u : 4u)));
+    uint32_t posLo = uiLo - sLo * 20u;
+    uint32_t posMd = uiMd - sMd * 20u;
+    uint32_t posHi = uiHi - sHi * 20u;
+    if (posLo > 19u) posLo = 19u;
+    if (posMd > 19u) posMd = 19u;
+    if (posHi > 19u) posHi = 19u;
+    float gLo = 1.0f + (float)posLo;
+    float gMd = 1.0f + (float)posMd;
+    float gHi = 1.0f + (float)posHi;
     float s_Lo = (sLo == 0u) ? 1.0f : 0.0f;
     float s_Md = (sMd == 0u) ? 1.0f : 0.0f;
     float s_Hi = (sHi == 0u) ? 1.0f : 0.0f;

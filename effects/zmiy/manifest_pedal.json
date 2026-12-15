@@ -5,7 +5,7 @@
   "gid_comment": "0x03 = Drive: SONAME ZDL_DRV_ZMIY.out, audio func Fx_DRV_ZMIY (linker.py GID_PREFIX 0x03=DRV). Same category as stock Booster / Dist 1.",
   "fxid": 515,
   "fxid_comment": "0x203 (was 513). 513 flashed fine via Effect Manager but never showed up in the DialUp 4.0 effect list; the project rule 'Effect Manager does not replace an effect with the same number' gives exactly this symptom, so the number was moved (user 2026-10-29). 515 is free per FXID_AUDIT: inside 500-529 stock holds 512 (CoronaTri), 516, 518, 520, 524, 528, 530; our manifests hold 501-511 (XDuck..DuckJr); 900-957 is NAM/CabIR. See C:\\zoom\\themanro\\FXID_AUDIT.md.",
-  "fxid_version": "0.08",
+  "fxid_version": "0.09",
   "fxid_version_comment": "Bump on every pedal build. Exactly 4 chars (the ZDL header holds 4 bytes, Effect Manager reads it from there). History: C:\\zoom\\zdlnew\\ZMIY_versions.txt.",
   "flags_byte": 1,
   "dsp_cost": 45.0,
