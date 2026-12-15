@@ -15,6 +15,7 @@ PEDAL_NAMES={
  'Taffy':{'Chance':'Chnce'},
  'sForm':{'Smooth':'Smth'},
  'XDuck':{'Thresh':'Thrsh','Attack':'Attk','Release':'Rels'},
+ 'ZMIY':{'DrvLow':'drvL','DrvMid':'drvM','DrvHi':'drvH'},
 }
 def pedal_name(effect,name):return PEDAL_NAMES.get(effect,{}).get(name,name)
 def restore_names(effect,params):

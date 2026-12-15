@@ -1,11 +1,11 @@
 {
   "effect_name": "ZMIY",
-  "comment": "ZMIY: Bass Exciter -> Comp pre-gain -> LR4 crossover -> three drive shapers (1..32x gain into Soft/Hard/Poly7/Fract/Tfold) -> High Exciter -> Comp limiter -> Mix crossfade dry/wet -> Master Volume.",
+  "comment": "ZMIY: Bass Exciter -> Comp pre-gain -> LR4 crossover -> three drive shapers (1..20x gain into Soft/Hard/Poly7/Fract/Tfold) -> High Exciter -> Comp limiter -> Mix crossfade dry/wet -> Master Volume (full UI range 0..100 maps 0..0.4).",
   "gid": 3,
   "gid_comment": "0x03 = Drive: SONAME ZDL_DRV_ZMIY.out, audio func Fx_DRV_ZMIY (linker.py GID_PREFIX 0x03=DRV). Same category as stock Booster / Dist 1.",
   "fxid": 515,
   "fxid_comment": "0x203 (was 513). 513 flashed fine via Effect Manager but never showed up in the DialUp 4.0 effect list; the project rule 'Effect Manager does not replace an effect with the same number' gives exactly this symptom, so the number was moved (user 2026-10-29). 515 is free per FXID_AUDIT: inside 500-529 stock holds 512 (CoronaTri), 516, 518, 520, 524, 528, 530; our manifests hold 501-511 (XDuck..DuckJr); 900-957 is NAM/CabIR. See C:\\zoom\\themanro\\FXID_AUDIT.md.",
-  "fxid_version": "0.04",
+  "fxid_version": "0.08",
   "fxid_version_comment": "Bump on every pedal build. Exactly 4 chars (the ZDL header holds 4 bytes, Effect Manager reads it from there). History: C:\\zoom\\zdlnew\\ZMIY_versions.txt.",
   "flags_byte": 1,
   "dsp_cost": 45.0,
@@ -14,13 +14,13 @@
     {
       "name": "Freq1",
       "max": 100,
-      "default": 62,
+      "default": 35,
       "comment": "Low/Mid crossover 20..800 Hz, exponential f = 20 * 40^(UI/100): 0 = 20 Hz, 50 = 126 Hz, 62 = 200 Hz, 100 = 800 Hz. LR4 split (two cascaded 2nd-order sections), so Low + Mid sums flat. UI = raw * 100."
     },
     {
       "name": "Freq2",
       "max": 100,
-      "default": 48,
+      "default": 83,
       "comment": "Mid/High crossover 800..8000 Hz, exponential f = 800 * 10^(UI/100): 0 = 800 Hz, 48 = 2.4 kHz, 50 = 2.53 kHz, 100 = 8 kHz. LR4 split, Mid + High sums flat."
     },
     {
@@ -32,26 +32,26 @@
     {
       "name": "DrvLow",
       "max": 100,
-      "default": 10,
-      "comment": "Five modes: Soft 0..19, Hard 20..39, Poly7 40..59, Fract 60..79, Tfold 80..100. Gain rises 1..32x inside each segment into the selected shaper."
+      "default": 34,
+      "comment": "Five modes: Soft 0..19, Hard 20..39, Poly7 40..59, Fract 60..79, Tfold 80..100. Gain rises 1..20x inside each segment, one step per UI position, no skipped values. Default 34 = hrd15."
     },
     {
       "name": "DrvMid",
       "max": 100,
-      "default": 10,
-      "comment": "Mid band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..32x inside segment."
+      "default": 74,
+      "comment": "Mid band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..20x inside segment. Default 74 = fra15."
     },
     {
       "name": "DrvHi",
       "max": 100,
-      "default": 10,
-      "comment": "High band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..32x inside segment."
+      "default": 100,
+      "comment": "High band drive: Soft / Hard / Poly7 / Fract / Tfold, gain 1..20x inside segment. Default 100 = tfd20."
     },
     {
       "name": "Volume",
       "max": 100,
       "default": 50,
-      "comment": "Master volume at the very end of the signal chain (after Mix): 0..2x linear, 50 = unity."
+      "comment": "Master volume at the very end of the signal chain (after Mix): the whole UI range 0..100 maps linearly to 0..0.4 gain, where 0.4 is the old knob position 20 (its loudest usable level). No clamp; every position changes level. Default 50 = half of that maximum."
     },
     {
       "name": "Comp",
@@ -62,8 +62,8 @@
     {
       "name": "Juice",
       "max": 100,
-      "default": 0,
-      "comment": "Native Zoom Exciter kernels with zero-setting coloration subtracted. Bass before pre-gain/crossover; High in wet path after Volume and before limiter/Mix. Juice 0: both neutral. 0..33: High 0->1, Bass=0. 33..66: Bass 0->1, High=1. 66..100: High 1->0, Bass=1. Default 0."
+      "default": 61,
+      "comment": "Native Zoom Exciter kernels with zero-setting coloration subtracted. Bass before pre-gain/crossover; High in wet path after Volume and before limiter/Mix. Juice 0: both neutral. 0..33: High 0->1, Bass=0. 33..66: Bass 0->1, High=1. 66..100: High 1->0, Bass=1. Default 61."
     }
   ],
   "audio_func_name": "Fx_DRV_ZMIY",

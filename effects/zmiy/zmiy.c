@@ -27,7 +27,7 @@ ZM_CODE_SECTION(ZMIY_AUDIO_FUNC)
 #define ZM_LOG2_PI_FS (-13.7769949f) /* log2(pi / 44100) */
 #define ZM_ATK        0.319f         /* limiter attack per sample (~1 ms) */
 #define ZM_REL        0.008f         /* limiter release per sample (~40 ms) */
-#define ZM_DRIVE_G    31.0f          /* in-segment gain 1..32x */
+#define ZM_DRIVE_G    20.0f          /* in-segment gain 1..20x, one step per UI */
 #define ZM_THIRD      0.33333333f
 
 typedef struct ZmSec { float s1, s2; } ZmSec;
@@ -186,7 +186,10 @@ void ZMIY_AUDIO_FUNC(unsigned int *ctx)
     float uLo = zmi_ui(params[ZMIY_DRVLOW_SLOT], (float)ZMIY_DRVLOW_UI_DEFAULT);
     float uMd = zmi_ui(params[ZMIY_DRVMID_SLOT], (float)ZMIY_DRVMID_UI_DEFAULT);
     float uHi = zmi_ui(params[ZMIY_DRVHI_SLOT],  (float)ZMIY_DRVHI_UI_DEFAULT);
-    float vol = zmi_ui(params[ZMIY_VOLUME_SLOT], (float)ZMIY_VOLUME_UI_DEFAULT) * 0.02f;
+    /* Volume: the whole visible range 0..100 maps linearly to 0..0.4 gain.
+     * 0.4 is exactly the level the old knob gave at UI 20 - its loudest usable
+     * point. No clamp: every knob position changes the output level. */
+    float vol = zmi_ui(params[ZMIY_VOLUME_SLOT], (float)ZMIY_VOLUME_UI_DEFAULT) * 0.004f;
     float uCp = zmi_ui(params[ZMIY_COMP_SLOT],   (float)ZMIY_COMP_UI_DEFAULT);
     float juice = zmi_ui(params[ZMIY_JUICE_SLOT], (float)ZMIY_JUICE_UI_DEFAULT);
     float bass, high;
@@ -201,7 +204,7 @@ void ZMIY_AUDIO_FUNC(unsigned int *ctx)
         high = (100.0f - juice) * 0.0294117647f;
     }
     if (wet > 1.0f) wet = 1.0f;
-    /* drive knobs: 5 segments of 20 UI, in-segment gain rises 1..32x */
+    /* drive knobs: 5 segments of 20 UI, gain rises 1..20x, no skipped steps */
     float sgLo = uLo * 0.05f, sgMd = uMd * 0.05f, sgHi = uHi * 0.05f;
     uint32_t sLo = (uint32_t)(int32_t)sgLo;
     uint32_t sMd = (uint32_t)(int32_t)sgMd;
@@ -212,6 +215,9 @@ void ZMIY_AUDIO_FUNC(unsigned int *ctx)
     float gLo = 1.0f + ZM_DRIVE_G * (sgLo - (float)sLo);
     float gMd = 1.0f + ZM_DRIVE_G * (sgMd - (float)sMd);
     float gHi = 1.0f + ZM_DRIVE_G * (sgHi - (float)sHi);
+    if (gLo > 20.0f) gLo = 20.0f;   /* UI 100 must stay at 20x */
+    if (gMd > 20.0f) gMd = 20.0f;
+    if (gHi > 20.0f) gHi = 20.0f;
     float s_Lo = (sLo == 0u) ? 1.0f : 0.0f;
     float s_Md = (sMd == 0u) ? 1.0f : 0.0f;
     float s_Hi = (sHi == 0u) ? 1.0f : 0.0f;
@@ -312,19 +318,34 @@ void ZMIY_AUDIO_FUNC(unsigned int *ctx)
     }
     st->gr = gr;
 }
-/* Value labels for the three drive knobs: the segment mode name (the stock
- * GetString ABI: A4 = UI value, B4 = destination, return length). */
+/* Value labels for the three drive knobs. Five chars: 3-letter mode code +
+ * two-digit gain 01..20, one step per UI position, no skipped values.
+ * Soft=sft, Hard=hrd, Poly7=ply, Fract=fra, Tfold=tfd.
+ * Stock GetString ABI: A4 = UI value, B4 = destination, return length. */
 #define ZM_DRIVE_LABEL(fn) \
 int fn(unsigned int value, char *out) \
 { \
-    const char *s; int i; \
-    if (value <= 19u) s = "Soft"; \
-    else if (value <= 39u) s = "Hard"; \
-    else if (value <= 59u) s = "Poly7"; \
-    else if (value <= 79u) s = "Fract"; \
-    else s = "Tfold"; \
-    for (i = 0; i < 7; ++i) { out[i] = s[i]; if (!s[i]) return i; } \
-    out[7] = 0; return 7; \
+    unsigned int base, frac, gain, tens, ones; \
+    const char *s; \
+    if (value <= 19u)       { base = 0u;  s = "sft"; } \
+    else if (value <= 39u)  { base = 20u; s = "hrd"; } \
+    else if (value <= 59u)  { base = 40u; s = "ply"; } \
+    else if (value <= 79u)  { base = 60u; s = "fra"; } \
+    else                    { base = 80u; s = "tfd"; } \
+    frac = value - base; \
+    if (frac > 19u) frac = 19u; \
+    gain = 1u + frac; \
+    tens = 0u; \
+    if (gain >= 10u) tens = 1u; \
+    if (gain >= 20u) tens = 2u; \
+    ones = gain - tens * 10u; \
+    out[0] = s[0]; \
+    out[1] = s[1]; \
+    out[2] = s[2]; \
+    out[3] = (char)('0' + (char)tens); \
+    out[4] = (char)('0' + (char)ones); \
+    out[5] = 0; \
+    return 5; \
 }
 ZM_DRIVE_LABEL(ZDL_GetLabel_3)
 ZM_DRIVE_LABEL(ZDL_GetLabel_4)

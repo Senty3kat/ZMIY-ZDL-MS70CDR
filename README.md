@@ -1,8 +1,8 @@
-# ZMIY 0.04 (English)
+# ZMIY 0.08 (English)
 
 Three-band multimode overdrive/distortion for Zoom MS-70CDR (firmware 2.10). The stereo input is split by a Linkwitz-Riley 4th-order crossover into Low, Mid and High bands; each band gets its own drive and its own shaper mode. A bass exciter, a compressor/limiter and a master volume complete the chain. The built-in Zoom exciter is used with its neutral offset removed, so at zero settings it is exactly transparent.
 
-Version 0.04: the ZDL file is at the repository root, sources are in `effects/`. Effect ID 515, category Dynamics (gid 3). No custom firmware required — works in stock 2.10 and DialUp CFW.
+Version 0.08: the ZDL file is at the repository root, sources are in `effects/`. Effect ID 515, category Drive (gid 3). No custom firmware required — works in stock 2.10 and DialUp CFW.
 
 ![ZMIY on the MS-70CDR screen](docs/screen.png)
 
@@ -22,19 +22,19 @@ Bass Exciter -> Comp pre-gain -> LR4 crossover -> band shapers -> High Exciter
 
 | Knob | What it does |
 |---|---|
-| Freq1 | Low/Mid crossover, 20 Hz … 800 Hz, logarithmic. Default 62 (200 Hz). |
-| Freq2 | Mid/High crossover, 800 Hz … 8 kHz, logarithmic. Default 48 (2.4 kHz). |
+| Freq1 | Low/Mid crossover, 20 Hz … 800 Hz, logarithmic. Default 35. |
+| Freq2 | Mid/High crossover, 800 Hz … 8 kHz, logarithmic. Default 83. |
 | Mix | Dry / wet crossfade. 0 = bit-exact bypass, 100 = full effect. |
-| DrvLow | Low band drive: shaper mode + 1…32x gain inside the mode. |
-| DrvMid | Mid band drive, same five modes. |
-| DrvHi | High band drive, same five modes. |
-| Volume | Master output level, 0…2x. Default 50 = unity. |
+| drvL | Low band drive (full name DrvLow): shaper mode + gain step 01…20. |
+| drvM | Mid band drive (full name DrvMid), same five modes. |
+| drvH | High band drive (full name DrvHi), same five modes. |
+| Volume | Master output level. UI 0…100 maps linearly to 0…0.4 gain; every position changes level. Default 50 = half of maximum. |
 | Comp | Below centre (0…49): pre-gain before the crossover up to +12 dB. Centre 50: off. Above centre (51…100): soft limiter, ceiling 1.0 … 0.25 (~ -12 dB), ~1 ms attack / ~40 ms release. |
-| Juice | Mix of the two Zoom exciters: 0 both off, 33 high max, 66 both max, 100 bass max. |
+| Juice | Mix of the two Zoom exciters: 0 both off, 33 high max, 66 both max, 100 bass max. Default 61. |
 
 ### Shaper modes
 
-Each drive knob covers 0…100 and is split into five 20-step segments. Inside a segment the gain grows smoothly from 1x to 32x.
+Each drive knob covers 0…100 and is split into five 20-step segments. Gain steps 01…20, one step per UI position, no skipped values. The shaper switches at the same UI position as its label: 20/40/60/80. The 5-character value label uses a 3-letter mode code (sft/hrd/ply/fra/tfd) plus the two-digit gain, e.g. hrd15, fra15, tfd20.
 
 | UI range | Mode | Sound |
 |---|---|---|
@@ -52,7 +52,7 @@ All modes are C1-continuous at the segment edges and have unity slope near zero,
 - The crossover is flat enough that the summed bands stay within 0.9926…0.9994 gain at the crossover points.
 - The exciters are reverse-engineered from the stock `MS-70CDR_EXCITER.ZDL` and checked bit-for-bit at 202 UI values; their zero setting is neutral.
 - Juice adds the bass exciter before the crossover and the high exciter after the wet path, so it colours both the low-end weight and the top-end sheen.
-- ZDL size 22 974 bytes; DSP load about 26–28% average, up to ~58% peaks.
+- ZDL size 23 254 bytes; DSP load about 27–30% average, up to ~60% peaks.
 
 ## Building from source
 
@@ -79,11 +79,11 @@ MIT. The ZDL toolchain is MIT as well (ZoomMultistompZDL).
 
 ---
 
-# ZMIY 0.04 (Русский)
+# ZMIY 0.08 (Русский)
 
 Трёхполосный многорежимный овердрайв/дистошн для Zoom MS-70CDR (прошивка 2.10). Стерео-сигнал делится фильтром Линквиц-Райли 4-го порядка на низкую, среднюю и высокую полосы; у каждой полосы свой драйв и свой режим шейпера. В цепи также басовый эксайтер, компрессор/лимитер и мастер-громкость. Штатный эксайтер Zoom используется с убранным нулевым смещением, поэтому при нулевых настройках он прозрачен.
 
-Версия 0.04: ZDL-файл лежит в корне репозитория, исходники — в `effects/`. Номер эффекта 515, категория Dynamics. Кастомная прошивка не нужна — работает в стоке 2.10 и DialUp CFW.
+Версия 0.08: ZDL-файл лежит в корне репозитория, исходники — в `effects/`. Номер эффекта 515, категория Dynamics. Кастомная прошивка не нужна — работает в стоке 2.10 и DialUp CFW.
 
 ![ZMIY на экране MS-70CDR](docs/screen.png)
 
@@ -103,19 +103,19 @@ Bass Exciter -> Comp pre-gain -> кроссовер LR4 -> шейперы пол
 
 | Ручка | Что делает |
 |---|---|
-| Freq1 | Кроссовер Low/Mid, 20 Гц … 800 Гц, логарифмически. По умолчанию 62 (200 Гц). |
-| Freq2 | Кроссовер Mid/High, 800 Гц … 8 кГц, логарифмически. По умолчанию 48 (2,4 кГц). |
+| Freq1 | Кроссовер Low/Mid, 20 Гц … 800 Гц, логарифмически. По умолчанию 35. |
+| Freq2 | Кроссовер Mid/High, 800 Гц … 8 кГц, логарифмически. По умолчанию 83. |
 | Mix | Микс сухого и обработанного. 0 — побитово точный байпас, 100 — полный эффект. |
-| DrvLow | Драйв низкой полосы: режим шейпера и гейн 1…32× внутри режима. |
-| DrvMid | Драйв средней полосы, те же пять режимов. |
-| DrvHi | Драйв высокой полосы, те же пять режимов. |
-| Volume | Мастер-громкость, 0…2×. По умолчанию 50 — unity. |
+| drvL | Драйв низкой полосы (полное имя DrvLow): режим шейпера и шаг гейна 01…20. |
+| drvM | Драйв средней полосы (полное имя DrvMid), те же пять режимов. |
+| drvH | Драйв высокой полосы (полное имя DrvHi), те же пять режимов. |
+| Volume | Мастер-громкость. UI 0…100 линейно даёт 0…0,4 гейна; каждое положение меняет уровень. По умолчанию 50 — половина максимума. |
 | Comp | Ниже центра (0…49): предгейн перед кроссовером до +12 дБ. Центр 50: выключен. Выше центра (51…100): мягкий лимитер, потолок 1,0 … 0,25 (~ −12 дБ), атака ~1 мс, релиз ~40 мс. |
-| Juice | Микс двух эксайтеров Zoom: 0 — оба выкл, 33 — High max, 66 — оба max, 100 — Bass max. |
+| Juice | Микс двух эксайтеров Zoom: 0 — оба выкл, 33 — High max, 66 — оба max, 100 — Bass max. По умолчанию 61. |
 
 ### Режимы шейпера
 
-Каждая ручка драйва занимает 0…100 и делится на пять сегментов по 20 шагов. Внутри сегмента гейн плавно растёт от 1× до 32×.
+Каждая ручка драйва занимает 0…100 и делится на пять сегментов по 20 шагов. Гейн идёт 01…20 без пропусков, по одному шагу на позицию ручки. Шейпер переключается там же, где меняется подпись: 20/40/60/80. Подпись из 5 символов состоит из трёхбуквенного кода режима (sft/hrd/ply/fra/tfd) и двухзначного гейна, например hrd15, fra15, tfd20.
 
 | UI | Режим | Звук |
 |---|---|---|
@@ -133,7 +133,7 @@ Bass Exciter -> Comp pre-gain -> кроссовер LR4 -> шейперы пол
 - Кроссовер достаточно плоский: сумма полос на точках раздела даёт усиление 0,9926…0,9994.
 - Эксайтеры реверс-инженерены из стокового `MS-70CDR_EXCITER.ZDL` и проверены побитово на 202 значениях ручек; нулевое положение нейтрально.
 - Juice добавляет басовый эксайтер до кроссовера, а высокий — после wet-тракта: влияет и на низ, и на верх.
-- Размер ZDL 22 974 байт; нагрузка DSP ~26–28% в среднем, пики ~58%.
+- Размер ZDL 23 254 байт; нагрузка DSP ~27–30% в среднем, пики ~60%.
 
 ## Сборка из исходников
 
